@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="الإعدادات"
+            android:textColor="#334155"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView style="@style/SvLabel" android:text="نوع الاتصال" />
+        <Spinner android:id="@+id/sp_link" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView style="@style/SvLabel" android:text="اللوحة (تضبط القيم الافتراضية)" />
+        <Spinner android:id="@+id/sp_board" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <LinearLayout android:id="@+id/group_usb" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/SvLabel" android:text="Baud rate" />
+            <Spinner android:id="@+id/sp_baud" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <TextView style="@style/SvLabel" android:text="Data bits" />
+            <Spinner android:id="@+id/sp_data" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <TextView style="@style/SvLabel" android:text="Stop bits" />
+            <Spinner android:id="@+id/sp_stop" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <TextView style="@style/SvLabel" android:text="Parity" />
+            <Spinner android:id="@+id/sp_parity" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/group_bt" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView style="@style/SvLabel" android:text="جهاز Bluetooth المقترن" />
+            <Spinner android:id="@+id/sp_bt" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="اقترن بالوحدة (HC-05/HC-06) من إعدادات الهاتف أولاً. الـ baud الافتراضي للوحدة 9600."
+                android:textColor="#64748B" android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/group_wifi" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView style="@style/SvLabel" android:text="عنوان IP" />
+            <EditText android:id="@+id/et_host" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="192.168.1.50" android:inputType="text" android:textColor="#0F172A" />
+            <TextView style="@style/SvLabel" android:text="Port" />
+            <EditText android:id="@+id/et_port" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="8080" android:inputType="number" android:textColor="#0F172A" />
+        </LinearLayout>
+
+        <TextView style="@style/SvLabel" android:text="نهاية السطر" />
+        <Spinner android:id="@+id/sp_line" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView style="@style/SvLabel" android:text="أسلوب إرسال الإيماءات" />
+        <Spinner android:id="@+id/sp_send_mode" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <LinearLayout android:id="@+id/group_interval" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView style="@style/SvLabel" android:text="الفترة بين الإرسالين (ms، الأدنى 20)" />
+            <EditText android:id="@+id/et_interval" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="number" android:textColor="#0F172A" />
+        </LinearLayout>
+
+        <TextView style="@style/SvLabel" android:text="قالب الأمر (يُستخدم عند عدم وجود سكربت)، {n} = عدد الأصابع" />
+        <EditText android:id="@+id/et_template" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="{n}" android:inputType="text" android:textColor="#0F172A" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/sw_auto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="اتصال وإعادة اتصال تلقائي"
+            android:textColor="#334155" />
+
+        <Button
+            android:id="@+id/btn_apply"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="حفظ وتطبيق" />
+    </LinearLayout>
+</ScrollView>

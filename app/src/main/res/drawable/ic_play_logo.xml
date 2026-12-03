@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- قرص خافت -->
+    <path
+        android:fillColor="#1422D3EE"
+        android:pathData="M48,6 a42,42 0 1,0 0,84 a42,42 0 1,0 0,-84 Z" />
+    <!-- الحلقة -->
+    <path
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2.5"
+        android:pathData="M48,6 a42,42 0 1,0 0,84 a42,42 0 1,0 0,-84 Z" />
+    <!-- مثلث التشغيل -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M39,28 L71,48 L39,68 Z" />
+</vector>

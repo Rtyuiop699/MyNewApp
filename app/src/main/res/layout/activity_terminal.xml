@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/tv_status"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="○ غير متصل"
+            android:textColor="#94A3B8"
+            android:textSize="13sp" />
+        <Button android:id="@+id/btn_connect" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="اتصال" />
+        <Button android:id="@+id/btn_settings" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="⚙" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button android:id="@+id/tab_terminal" style="@style/SvTab" android:text="الترمينال" />
+        <Button android:id="@+id/tab_script" style="@style/SvTab" android:text="سكربت الإيماءات" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- الترمينال الخام -->
+        <LinearLayout
+            android:id="@+id/pane_terminal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <ScrollView
+                android:id="@+id/scroll_log"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="#020617"
+                android:padding="8dp">
+                <TextView
+                    android:id="@+id/tv_log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="#E2E8F0"
+                    android:textIsSelectable="true"
+                    android:textSize="12sp" />
+            </ScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/q1" style="@style/SvTab" android:textSize="11sp" android:maxLines="1" />
+                <Button android:id="@+id/q2" style="@style/SvTab" android:textSize="11sp" android:maxLines="1" />
+                <Button android:id="@+id/q3" style="@style/SvTab" android:textSize="11sp" android:maxLines="1" />
+                <Button android:id="@+id/q4" style="@style/SvTab" android:textSize="11sp" android:maxLines="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <CheckBox android:id="@+id/cb_hex" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="HEX" android:textColor="#E2E8F0" />
+                <Button android:id="@+id/btn_clear" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="مسح" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="اضغط مطولاً على زر سريع لتعديله"
+                    android:textColor="#64748B" android:textSize="10sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <EditText
+                    android:id="@+id/et_command"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="أمر..."
+                    android:imeOptions="actionSend"
+                    android:inputType="text"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#64748B" />
+                <Button android:id="@+id/btn_send" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="إرسال" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- سكربت الإيماءات -->
+        <LinearLayout
+            android:id="@+id/pane_script"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:padding="6dp"
+                android:text="if fingers == 1 send led on\nelse if fingers >= 2 &amp;&amp; fingers &lt; 5\n  send servo {fingers}\nelse\n  send led off\nend"
+                android:textColor="#94A3B8"
+                android:textSize="11sp" />
+
+            <EditText
+                android:id="@+id/et_script"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="#020617"
+                android:fontFamily="monospace"
+                android:gravity="top"
+                android:hint="اكتب السكربت هنا (فارغ = إرسال القالب العادي)"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:padding="8dp"
+                android:textColor="#E2E8F0"
+                android:textColorHint="#64748B"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tv_script_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="4dp"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/btn_save_script" style="@style/SvTab" android:text="حفظ" />
+                <Button android:id="@+id/btn_clear_script" style="@style/SvTab" android:text="مسح السكربت" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

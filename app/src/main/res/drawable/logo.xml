@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- الدائرة الخارجية الزرقاء -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M50,6 A44,44 0 1,0 50,94 A44,44 0 1,0 50,6 Z" />
+
+    <!-- الحلقة البيضاء الداخلية -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,30 A20,20 0 1,0 50,70 A20,20 0 1,0 50,30 Z" />
+
+    <!-- النقطة المركزية باللون السماوي -->
+    <path
+        android:fillColor="#00ACC1"
+        android:pathData="M50,41 A9,9 0 1,0 50,59 A9,9 0 1,0 50,41 Z" />
+
+</vector>
