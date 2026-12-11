@@ -17,7 +17,7 @@ import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.UUID;
 
-/** Bluetooth Classic (SPP): HC-05 / HC-06 / ESP32 BluetoothSerial. لا يدعم BLE. */
+/** Bluetooth Classic (SPP): HC-05 / HC-06 / ESP32 BluetoothSerial. BLE. */
 @SuppressLint("MissingPermission")
 public class BluetoothLink extends BaseLink {
     private static final UUID SPP = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
